@@ -1,7 +1,7 @@
 {
   "ticker": "SPY",
   "name": "SPDR S&P 500 ETF (S&P 1배)",
-  "updated_at": "2026-11-30 22:17:08",
+  "updated_at": "2026-12-01 10:05:06",
   "data_count": 2512,
   "start_date": "2016-12-01",
   "end_date": "2026-11-30",
@@ -20100,7 +20100,7 @@
       "high": 735.74,
       "low": 728.83,
       "close": 732.92,
-      "volume": 58759452
+      "volume": 59838400
     }
   ]
 }
