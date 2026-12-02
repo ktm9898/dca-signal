@@ -1,19 +1,11 @@
 {
   "ticker": "QQQ",
   "name": "Invesco QQQ Trust (나스닥 1배)",
-  "updated_at": "2026-12-02 16:56:11",
-  "data_count": 2513,
-  "start_date": "2016-12-02",
+  "updated_at": "2026-12-02 22:16:37",
+  "data_count": 2512,
+  "start_date": "2016-12-05",
   "end_date": "2026-12-02",
   "candles": [
-    {
-      "date": "2016-12-02",
-      "open": 115.54,
-      "high": 116.16,
-      "low": 115.22,
-      "close": 115.7,
-      "volume": 32876800
-    },
     {
       "date": "2016-12-05",
       "open": 116.3,
@@ -20100,15 +20092,15 @@
       "high": 671.01,
       "low": 659.5,
       "close": 670.01,
-      "volume": 49751600
+      "volume": 50007400
     },
     {
       "date": "2026-12-02",
       "open": 665.442,
       "high": 669.61,
       "low": 662.01,
-      "close": 665.9727,
-      "volume": 16555034
+      "close": 666.26,
+      "volume": 35570387
     }
   ]
 }
