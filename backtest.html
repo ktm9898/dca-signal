@@ -1222,13 +1222,13 @@
           <!-- Col 3: Portions -->
           <div class="form-group">
             <label for="portionsInput"><span>총 분할</span></label>
-            <input type="number" id="portionsInput" value="20" min="1" max="200" step="1" placeholder="총 분할 수(회)">
+            <input type="number" id="portionsInput" value="20" min="1" step="1" placeholder="총 분할 수(회)">
           </div>
 
           <!-- Col 4: Split Round (전환점) -->
           <div class="form-group">
             <label for="splitRoundInput"><span>전환점</span></label>
-            <input type="number" id="splitRoundInput" value="10" min="1" max="200" step="1" placeholder="전환 회차">
+            <input type="number" id="splitRoundInput" value="10" min="1" step="1" placeholder="전환 회차">
           </div>
 
           <!-- Col 5: First-Half Rule -->
@@ -1809,8 +1809,8 @@
         alert("1회 매수금액을 0보다 큰 숫자로 입력해 주세요.");
         return;
       }
-      if (isNaN(portions) || portions < 1 || portions > 200) {
-        alert("총 분할은 1 ~ 200 사이의 정수로 입력해 주세요.");
+      if (isNaN(portions) || portions < 1) {
+        alert("총 분할은 1 이상의 정수로 입력해 주세요.");
         return;
       }
       if (isNaN(phaseSplitRound) || phaseSplitRound < 1) {
