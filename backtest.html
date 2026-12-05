@@ -324,8 +324,8 @@
 
     .config-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 14px 16px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px 14px;
       align-items: start;
     }
 
@@ -333,21 +333,67 @@
       grid-column: span 2;
     }
 
+    .config-run-group {
+      grid-column: span 1;
+    }
+
+    .btn-run-backtest {
+      width: 100%;
+      height: 38px;
+      padding: 0 14px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+      transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-run-backtest:hover {
+      filter: brightness(1.05);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-run-backtest:active {
+      transform: translateY(1px);
+    }
+
     @media (max-width: 1100px) {
       .config-grid {
         grid-template-columns: repeat(3, 1fr);
       }
       .config-period-group {
-        grid-column: span 3;
+        grid-column: span 2;
+      }
+      .config-run-group {
+        grid-column: span 1;
       }
     }
 
     @media (max-width: 768px) {
       .config-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 12px 10px;
       }
       .config-period-group {
         grid-column: span 2;
+        order: 9;
+      }
+      .config-reinvest-group {
+        order: 10;
+      }
+      .config-run-group {
+        grid-column: span 1;
+        order: 11;
       }
     }
 
@@ -358,6 +404,14 @@
       }
       .config-period-group {
         grid-column: span 2;
+        order: 9;
+      }
+      .config-reinvest-group {
+        order: 10;
+      }
+      .config-run-group {
+        grid-column: span 1;
+        order: 11;
       }
       .preset-pill {
         font-size: 11.5px;
@@ -1168,13 +1222,13 @@
           <!-- Col 3: Portions -->
           <div class="form-group">
             <label for="portionsInput"><span>총 분할</span></label>
-            <input type="number" id="portionsInput" value="20" min="1" max="100" step="1" placeholder="총 분할 수(회)">
+            <input type="number" id="portionsInput" value="20" min="1" max="200" step="1" placeholder="총 분할 수(회)">
           </div>
 
           <!-- Col 4: Split Round (전환점) -->
           <div class="form-group">
             <label for="splitRoundInput"><span>전환점</span></label>
-            <input type="number" id="splitRoundInput" value="10" min="1" max="100" step="1" placeholder="전환 회차">
+            <input type="number" id="splitRoundInput" value="10" min="1" max="200" step="1" placeholder="전환 회차">
           </div>
 
           <!-- Col 5: First-Half Rule -->
@@ -1189,17 +1243,23 @@
           <!-- Col 6: Second-Half Threshold Condition -->
           <div class="form-group">
             <label for="thresholdInput"><span>후반기 매수조건 (%)</span></label>
-            <input type="number" id="thresholdInput" value="-10" step="1" placeholder="예: -10 (% 이하)">
+            <input type="number" id="thresholdInput" value="-10" step="1" placeholder="예: -10">
           </div>
 
           <!-- Col 7: Target Profit -->
           <div class="form-group">
             <label for="targetProfitInput"><span>목표 수익률 (%)</span></label>
-            <input type="number" id="targetProfitInput" value="10" min="1" max="100" step="0.5" placeholder="예: 10 (%)">
+            <input type="number" id="targetProfitInput" value="10" min="1" max="100" step="0.5" placeholder="예: 10">
           </div>
 
-          <!-- Col 8: Profit Reinvestment Mode -->
+          <!-- Col 8: Stop Loss Condition -->
           <div class="form-group">
+            <label for="stopLossInput"><span>손절 기준 (%)</span></label>
+            <input type="number" id="stopLossInput" value="" max="0" step="1" placeholder="미적용 (예: -10)">
+          </div>
+
+          <!-- Col 9: Profit Reinvestment Mode -->
+          <div class="form-group config-reinvest-group">
             <label for="reinvestProfitSelect"><span>수익금 운용</span></label>
             <select id="reinvestProfitSelect">
               <option value="false" selected>단리</option>
@@ -1207,15 +1267,15 @@
             </select>
           </div>
 
-          <!-- Col 9: Test Period (Spans 2 cols) -->
+          <!-- Col 10: Test Period (Spans 2 cols) -->
           <div class="form-group config-period-group">
             <label><span>테스트 기간</span></label>
             <div class="preset-pill-group">
-              <button class="preset-pill active" data-period="10y">10년</button>
-              <button class="preset-pill" data-period="5y">5년</button>
-              <button class="preset-pill" data-period="3y">3년</button>
-              <button class="preset-pill" data-period="1y">1년</button>
-              <button class="preset-pill" data-period="custom">직접입력</button>
+              <button type="button" class="preset-pill active" data-period="10y">10년</button>
+              <button type="button" class="preset-pill" data-period="5y">5년</button>
+              <button type="button" class="preset-pill" data-period="3y">3년</button>
+              <button type="button" class="preset-pill" data-period="1y">1년</button>
+              <button type="button" class="preset-pill" data-period="custom">직접입력</button>
             </div>
             <div id="customDateBox" class="custom-date-box" style="display: none;">
               <div>
@@ -1227,6 +1287,14 @@
                 <input type="date" id="endDateInput">
               </div>
             </div>
+          </div>
+
+          <!-- Col 11: Run Backtest Button -->
+          <div class="form-group config-run-group">
+            <label><span>&nbsp;</span></label>
+            <button type="button" id="btnRunBacktest" class="btn-run-backtest" onclick="runBacktest()">
+              <i class="fa-solid fa-play"></i> 백테스트 실행
+            </button>
           </div>
         </div>
       </section>
@@ -1271,7 +1339,7 @@
             </div>
             <div class="kpi-value" id="kpiCycles">-</div>
             <div class="kpi-subtext">
-              <span>익절 100%</span>
+              <span id="kpiCyclesSubtext">익절 100%</span>
             </div>
           </div>
 
@@ -1528,6 +1596,7 @@
       secondHalfRule: "below_threshold",
       secondHalfThresholdPct: -10.0,
       targetProfitPct: 10.0,
+      stopLossPct: 0,
       reinvestProfit: false,
       feePct: 0.1,
       slippagePct: 0.05
@@ -1610,15 +1679,6 @@
     }
 
     function initEventListeners() {
-      // Ticker select
-      const tickerSelect = document.getElementById("tickerSelect");
-      if (tickerSelect) {
-        tickerSelect.addEventListener("change", (e) => {
-          params.ticker = e.target.value;
-          loadTickerData(params.ticker);
-        });
-      }
-
       // Period pills
       document.querySelectorAll(".preset-pill[data-period]").forEach(pill => {
         pill.addEventListener("click", () => {
@@ -1631,8 +1691,8 @@
             if (customBox) customBox.style.display = "grid";
           } else {
             if (customBox) customBox.style.display = "none";
+            runBacktest();
           }
-          runSimulation();
         });
       });
 
@@ -1641,94 +1701,35 @@
       if (sDateInput) {
         sDateInput.addEventListener("change", (e) => {
           params.customStartDate = e.target.value;
-          if (params.period === "custom") runSimulation();
         });
       }
       const eDateInput = document.getElementById("endDateInput");
       if (eDateInput) {
         eDateInput.addEventListener("change", (e) => {
           params.customEndDate = e.target.value;
-          if (params.period === "custom") runSimulation();
         });
       }
 
-      // Dual Capital Inputs: Total Capital & Portion Amount
-      // 1회 매수금액 (Portion Amount)
-      const portionInput = document.getElementById("portionAmountInput");
-      if (portionInput) {
-        portionInput.addEventListener("input", (e) => {
-          const pAmt = parseFloat(e.target.value) || 1000000;
-          params.portionAmount = pAmt;
-          params.initialCapital = pAmt * params.portions;
-          runSimulation();
-        });
-      }
-
-      // 총 분할 (Portions Input)
-      const portionsInput = document.getElementById("portionsInput");
-      if (portionsInput) {
-        portionsInput.addEventListener("input", (e) => {
-          params.portions = parseInt(e.target.value) || 20;
-          const splitRoundInput = document.getElementById("splitRoundInput");
-          if (splitRoundInput) {
-            splitRoundInput.max = params.portions;
-            if (params.phaseSplitRound > params.portions) {
-              params.phaseSplitRound = Math.floor(params.portions / 2);
-              splitRoundInput.value = params.phaseSplitRound;
+      // Allow Enter key in number inputs to trigger backtest
+      const inputIds = [
+        "portionAmountInput",
+        "portionsInput",
+        "splitRoundInput",
+        "thresholdInput",
+        "targetProfitInput",
+        "stopLossInput"
+      ];
+      inputIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              runBacktest();
             }
-          }
-          const pAmt = parseFloat(document.getElementById("portionAmountInput")?.value) || 1000000;
-          params.portionAmount = pAmt;
-          params.initialCapital = pAmt * params.portions;
-          runSimulation();
-        });
-      }
-
-      // 전환점 (Split Round Input)
-      const splitRoundInput = document.getElementById("splitRoundInput");
-      if (splitRoundInput) {
-        splitRoundInput.addEventListener("input", (e) => {
-          params.phaseSplitRound = parseInt(e.target.value) || 10;
-          runSimulation();
-        });
-      }
-
-      // 전반기 매수 드롭다운 (First Half Rule Select)
-      const firstHalfRuleSelect = document.getElementById("firstHalfRuleSelect");
-      if (firstHalfRuleSelect) {
-        firstHalfRuleSelect.addEventListener("change", (e) => {
-          params.firstHalfRule = e.target.value;
-          runSimulation();
-        });
-      }
-
-      // 후반기 매수조건 숫자입력 (Second Half Threshold Input)
-      const thresholdInput = document.getElementById("thresholdInput");
-      if (thresholdInput) {
-        thresholdInput.addEventListener("input", (e) => {
-          params.secondHalfThresholdPct = parseFloat(e.target.value) || 0;
-          params.secondHalfRule = "below_threshold";
-          runSimulation();
-        });
-      }
-
-      // 목표 수익률 숫자입력 (Target Profit Input)
-      const targetProfitInput = document.getElementById("targetProfitInput");
-      if (targetProfitInput) {
-        targetProfitInput.addEventListener("input", (e) => {
-          params.targetProfitPct = parseFloat(e.target.value) || 10;
-          runSimulation();
-        });
-      }
-
-      // 수익금 운용 드롭다운 (Reinvest Profit Select)
-      const reinvestProfitSelect = document.getElementById("reinvestProfitSelect");
-      if (reinvestProfitSelect) {
-        reinvestProfitSelect.addEventListener("change", (e) => {
-          params.reinvestProfit = (e.target.value === "true");
-          runSimulation();
-        });
-      }
+          });
+        }
+      });
 
     // Tab switching
       document.querySelectorAll(".tab-btn[data-tab]").forEach(btn => {
@@ -1787,6 +1788,77 @@
     function updateSplitRoundDisplay() {
       const el = document.getElementById("splitRoundDisplay");
       if (el) el.innerText = `${params.phaseSplitRound}회차`;
+    }
+
+    // Validate form inputs and execute backtest simulation
+    function runBacktest() {
+      const ticker = document.getElementById("tickerSelect")?.value || "TQQQ";
+      const portionAmount = parseFloat(document.getElementById("portionAmountInput")?.value);
+      const portions = parseInt(document.getElementById("portionsInput")?.value, 10);
+      const phaseSplitRound = parseInt(document.getElementById("splitRoundInput")?.value, 10);
+      const firstHalfRule = document.getElementById("firstHalfRuleSelect")?.value || "split";
+      const thresholdVal = document.getElementById("thresholdInput")?.value;
+      const secondHalfThresholdPct = thresholdVal === "" ? 0 : parseFloat(thresholdVal);
+      const targetProfitPct = parseFloat(document.getElementById("targetProfitInput")?.value);
+      const stopLossRaw = document.getElementById("stopLossInput")?.value?.trim();
+      const stopLossPct = (stopLossRaw === "" || stopLossRaw === undefined) ? 0 : parseFloat(stopLossRaw);
+      const reinvestProfit = (document.getElementById("reinvestProfitSelect")?.value === "true");
+
+      // Validation
+      if (isNaN(portionAmount) || portionAmount <= 0) {
+        alert("1회 매수금액을 0보다 큰 숫자로 입력해 주세요.");
+        return;
+      }
+      if (isNaN(portions) || portions < 1 || portions > 200) {
+        alert("총 분할은 1 ~ 200 사이의 정수로 입력해 주세요.");
+        return;
+      }
+      if (isNaN(phaseSplitRound) || phaseSplitRound < 1) {
+        alert("전환점은 1 이상의 정수로 입력해 주세요.");
+        return;
+      }
+      if (phaseSplitRound > portions) {
+        alert(`전환점(${phaseSplitRound}회)은 총 분할(${portions}회)보다 클 수 없습니다.`);
+        return;
+      }
+      if (isNaN(secondHalfThresholdPct)) {
+        alert("후반기 매수조건(%)을 숫자로 입력해 주세요.");
+        return;
+      }
+      if (isNaN(targetProfitPct) || targetProfitPct <= 0) {
+        alert("목표 수익률(%)은 0보다 큰 숫자로 입력해 주세요.");
+        return;
+      }
+      if (isNaN(stopLossPct) || stopLossPct > 0) {
+        alert("손절 기준(%)은 미적용(비움 또는 0) 또는 음수(예: -10)로 입력해 주세요.");
+        return;
+      }
+
+      // Sync custom dates
+      const sDateEl = document.getElementById("startDateInput");
+      const eDateEl = document.getElementById("endDateInput");
+      if (sDateEl) params.customStartDate = sDateEl.value;
+      if (eDateEl) params.customEndDate = eDateEl.value;
+
+      // Apply validated params
+      const prevTicker = params.ticker;
+      params.ticker = ticker;
+      params.portionAmount = portionAmount;
+      params.portions = portions;
+      params.initialCapital = portionAmount * portions;
+      params.phaseSplitRound = phaseSplitRound;
+      params.firstHalfRule = firstHalfRule;
+      params.secondHalfRule = "below_threshold";
+      params.secondHalfThresholdPct = secondHalfThresholdPct;
+      params.targetProfitPct = targetProfitPct;
+      params.stopLossPct = stopLossPct;
+      params.reinvestProfit = reinvestProfit;
+
+      if (prevTicker !== ticker || !currentData) {
+        loadTickerData(params.ticker);
+      } else {
+        runSimulation();
+      }
     }
 
     function loadTickerData(ticker) {
@@ -1849,6 +1921,7 @@
       const secondHalfRule = params.secondHalfRule;
       const thresholdPct = params.secondHalfThresholdPct;
       const targetProfitPct = params.targetProfitPct;
+      const stopLossPct = Number(params.stopLossPct) || 0;
       const feePct = params.feePct / 100.0;
       const slippagePct = params.slippagePct / 100.0;
       const reinvestProfit = params.reinvestProfit;
@@ -1965,12 +2038,73 @@
           cycleStartDate = null;
         }
 
+        // 1-B. Stop Loss Check (Only when all portions exhausted and close <= avgCost * (1 + stopLossPct/100))
+        let isStopLoss = false;
+        if (!isTakeProfit && stopLossPct < 0 && sharesHeld > 0 && cycleRound >= portions) {
+          const stopLossPrice = avgCost * (1.0 + stopLossPct / 100.0);
+          if (closeP <= stopLossPrice) {
+            isStopLoss = true;
+            const stopExitPrice = closeP * (1.0 - slippagePct);
+            const grossRevenue = (sharesHeld * stopExitPrice) * fxRate;
+            const fee = grossRevenue * feePct;
+            const netRevenue = grossRevenue - fee;
+            const netProfit = netRevenue - totalInvested;
+            const returnPct = (netProfit / totalInvested) * 100.0;
+
+            const durationDays = idx - cycleStartIdx + 1;
+            if (durationDays > maxCycleDays) maxCycleDays = durationDays;
+            realizedPnlTotal += netProfit;
+
+            completedCycles.push({
+              cycleNum: cycleIdx,
+              status: "STOP_LOSS",
+              startDate: cycleStartDate,
+              endDate: date,
+              durationDays: durationDays,
+              maxRoundsUsed: cycleRound,
+              totalInvested: totalInvested,
+              grossRevenue: grossRevenue,
+              netProfit: netProfit,
+              returnPct: returnPct,
+              avgCost: avgCost,
+              exitPrice: stopExitPrice
+            });
+
+            allTradesList.push({
+              date: date,
+              cycleNum: cycleIdx,
+              type: "손절매도",
+              round: cycleRound,
+              price: stopExitPrice,
+              shares: sharesHeld,
+              cost: netRevenue,
+              netProfit: netProfit,
+              returnPct: returnPct,
+              avgCost: avgCost,
+              reason: `총 분할(${portions}회) 도달 후 손절 기준(${stopLossPct}%) 이탈 전량 청산`
+            });
+
+            if (reinvestProfit) {
+              currentCapitalPool = Math.max(0, currentCapitalPool + netProfit);
+              cycleBaseCapital = currentCapitalPool;
+            }
+
+            // Reset cycle
+            cycleIdx++;
+            cycleRound = 0;
+            sharesHeld = 0.0;
+            totalInvested = 0.0;
+            avgCost = 0.0;
+            cycleStartDate = null;
+          }
+        }
+
         // 2. Daily Buy Check
         const portionSize = cycleBaseCapital / portions;
         const fundsLeft = cycleBaseCapital - totalInvested;
         const canBuyMore = (cycleRound < portions);
 
-        if (!isTakeProfit && canBuyMore && fundsLeft >= (portionSize * 0.1)) {
+        if (!isTakeProfit && !isStopLoss && canBuyMore && fundsLeft >= (portionSize * 0.1)) {
           const isFirstHalf = (cycleRound < phaseSplitRound);
           let budgetToday = 0.0;
           const orderFillPrice = closeP * (1.0 + slippagePct);
@@ -2209,6 +2343,12 @@
       document.getElementById("kpiBhCagr").innerText = `${s.bhCagrPct.toFixed(1)}%`;
       document.getElementById("kpiMdd").innerText = `${s.maxDrawdownPct.toFixed(1)}%`;
       document.getElementById("kpiCycles").innerText = `${s.completedCyclesCount}회`;
+      const stopCount = latestSimResult.completedCycles.filter(c => c.status === "STOP_LOSS").length;
+      const winCount = s.completedCyclesCount - stopCount;
+      const cyclesSubEl = document.getElementById("kpiCyclesSubtext");
+      if (cyclesSubEl) {
+        cyclesSubEl.innerText = stopCount > 0 ? `익절 ${winCount} / 손절 ${stopCount}` : "익절 100%";
+      }
       document.getElementById("kpiAvgDays").innerText = `${s.avgCycleDays.toFixed(1)}일`;
       document.getElementById("kpiMaxDays").innerText = `${s.maxCycleDays}일`;
 
@@ -2281,9 +2421,15 @@
       const reversedCycles = [...latestSimResult.completedCycles].reverse();
       reversedCycles.forEach(c => {
         const tr = document.createElement("tr");
+        const isStop = (c.status === "STOP_LOSS");
+        const statusBadge = isStop
+          ? `<span class="badge badge-red"><i class="fa-solid fa-xmark"></i> 손절</span>`
+          : `<span class="badge badge-green"><i class="fa-solid fa-check"></i> 익절</span>`;
+        const pnlCls = c.netProfit >= 0 ? "val-positive" : "val-negative";
+        const sign = c.netProfit >= 0 ? "+" : "";
         tr.innerHTML = `
           <td><strong>#${c.cycleNum}</strong></td>
-          <td><span class="badge badge-green"><i class="fa-solid fa-check"></i> 익절</span></td>
+          <td>${statusBadge}</td>
           <td>${c.startDate}</td>
           <td>${c.endDate}</td>
           <td>${c.durationDays}일</td>
@@ -2291,8 +2437,8 @@
           <td>${fmtKRW(c.totalInvested)}</td>
           <td>${fmtPrice(c.avgCost)}</td>
           <td>${fmtPrice(c.exitPrice)}</td>
-          <td class="val-positive" style="font-weight:600;">+${fmtKRW(c.netProfit)}</td>
-          <td class="val-positive" style="font-weight:700;">+${c.returnPct.toFixed(2)}%</td>
+          <td class="${pnlCls}" style="font-weight:600;">${sign}${fmtKRW(c.netProfit)}</td>
+          <td class="${pnlCls}" style="font-weight:700;">${sign}${c.returnPct.toFixed(2)}%</td>
         `;
         cBody.appendChild(tr);
       });
@@ -2350,9 +2496,12 @@
       reversedTrades.forEach(t => {
         const tr = document.createElement("tr");
         const isSell = t.type.includes("매도");
-        const typeBadge = isSell 
-          ? `<span class="badge badge-red"><i class="fa-solid fa-arrow-trend-up"></i> 익절매도</span>`
-          : (t.round === 1 ? `<span class="badge badge-green">신규매수</span>` : `<span class="badge badge-cyan">분할매수</span>`);
+        const isStopSell = (t.type === "손절매도");
+        const typeBadge = isStopSell
+          ? `<span class="badge badge-amber"><i class="fa-solid fa-triangle-exclamation"></i> 손절매도</span>`
+          : (isSell
+            ? `<span class="badge badge-red"><i class="fa-solid fa-arrow-trend-up"></i> 익절매도</span>`
+            : (t.round === 1 ? `<span class="badge badge-green">신규매수</span>` : `<span class="badge badge-cyan">분할매수</span>`));
 
         tr.innerHTML = `
           <td><strong>${t.date}</strong></td>
@@ -2402,6 +2551,7 @@
         <li>전반기 매수: <strong>${firstHalfText}</strong></li>
         <li>후반기 매수조건: <strong>${lateModeText}</strong></li>
         <li>목표 수익률: <strong>+${params.targetProfitPct}%</strong></li>
+        <li>손절 기준: <strong>${params.stopLossPct < 0 ? `${params.stopLossPct}% 이하` : "미적용"}</strong></li>
         <li>수익금 운용: <strong>${params.reinvestProfit ? "복리" : "단리"}</strong></li>
       `;
 
@@ -2442,6 +2592,7 @@
               lateMode: params.secondHalfRule === "below_threshold" ? "cond" : "always",
               lateThresholdPct: params.secondHalfThresholdPct,
               targetProfitPct: params.targetProfitPct,
+              stopLossPct: params.stopLossPct || 0,
               compoundMode: params.reinvestProfit ? "compound" : "simple"
             }
           })
@@ -2607,6 +2758,7 @@
         secondHalfRule: s.lateMode === "always" ? "always" : "below_threshold",
         secondHalfThresholdPct: s.lateThresholdPct,
         targetProfitPct: s.targetProfitPct,
+        stopLossPct: s.stopLossPct || 0,
         reinvestProfit: s.compoundMode === "compound"
       });
       closeLoadModal();
@@ -2623,6 +2775,7 @@
         secondHalfRule: "below_threshold",
         secondHalfThresholdPct: -10.0,
         targetProfitPct: 10.0,
+        stopLossPct: 0,
         reinvestProfit: false
       });
     }
@@ -2643,7 +2796,6 @@
         const el = document.getElementById("splitRoundInput");
         if (el) {
           el.value = params.phaseSplitRound;
-          el.max = params.portions;
         }
       }
       if (newParams.firstHalfRule) {
@@ -2662,6 +2814,9 @@
         const el = document.getElementById("targetProfitInput");
         if (el) el.value = params.targetProfitPct;
       }
+      params.stopLossPct = (newParams.stopLossPct !== undefined && Number(newParams.stopLossPct) < 0) ? Number(newParams.stopLossPct) : 0;
+      const stopEl = document.getElementById("stopLossInput");
+      if (stopEl) stopEl.value = params.stopLossPct < 0 ? params.stopLossPct : "";
       if (newParams.reinvestProfit !== undefined) {
         params.reinvestProfit = !!newParams.reinvestProfit;
         const el = document.getElementById("reinvestProfitSelect");
