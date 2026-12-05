@@ -1970,7 +1970,7 @@
         const fundsLeft = cycleBaseCapital - totalInvested;
         const canBuyMore = (cycleRound < portions);
 
-        if (canBuyMore && fundsLeft >= (portionSize * 0.1)) {
+        if (!isTakeProfit && canBuyMore && fundsLeft >= (portionSize * 0.1)) {
           const isFirstHalf = (cycleRound < phaseSplitRound);
           let budgetToday = 0.0;
           const orderFillPrice = closeP * (1.0 + slippagePct);
@@ -2048,7 +2048,9 @@
 
         // 3. Daily Mark to Market
         const currentSharesVal = (sharesHeld * closeP) * fxRate;
-        const cashInHand = (cycleBaseCapital - totalInvested) + (currentCapitalPool - cycleBaseCapital) + realizedPnlTotal;
+        const cashInHand = reinvestProfit
+          ? (currentCapitalPool - totalInvested)
+          : (currentCapitalPool - totalInvested) + realizedPnlTotal;
         const totalEquity = cashInHand + currentSharesVal;
         const qqqClose = qqqMap.get(date) || qqqBasePrice;
         const qqqEquity = initialCapital * (qqqClose / qqqBasePrice);
