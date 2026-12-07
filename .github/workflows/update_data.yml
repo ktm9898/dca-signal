@@ -1,10 +1,8 @@
 name: Auto Update DCA ETF Data
 
 on:
+  # Triggered via Google Apps Script time-driven trigger (daily ~07:16 KST)
   workflow_dispatch:
-  schedule:
-    # 매주 화~토요일 06:30 KST (월~금 21:30 UTC, 미국 장 마감 후)
-    - cron: '30 21 * * 1-5'
 
 permissions:
   contents: write
