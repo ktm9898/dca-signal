@@ -1,19 +1,11 @@
 {
   "ticker": "SOXL",
   "name": "Direxion Daily Semiconductor Bull 3X (반도체 3배)",
-  "updated_at": "2026-12-08 22:16:31",
+  "updated_at": "2026-12-09 22:16:28",
   "data_count": 2512,
-  "start_date": "2016-12-09",
-  "end_date": "2026-12-08",
+  "start_date": "2016-12-12",
+  "end_date": "2026-12-09",
   "candles": [
-    {
-      "date": "2016-12-09",
-      "open": 3.98,
-      "high": 3.986,
-      "low": 3.7427,
-      "close": 3.8213,
-      "volume": 5371500
-    },
     {
       "date": "2016-12-12",
       "open": 3.7747,
@@ -20100,7 +20092,15 @@
       "high": 34.89,
       "low": 31.7,
       "close": 32.65,
-      "volume": 197997100
+      "volume": 206713000
+    },
+    {
+      "date": "2026-12-09",
+      "open": 32.02,
+      "high": 36.3,
+      "low": 31.97,
+      "close": 36.05,
+      "volume": 306506855
     }
   ]
 }
