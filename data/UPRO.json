@@ -1,10 +1,10 @@
 {
   "ticker": "UPRO",
   "name": "ProShares UltraPro S&P 500 (S&P 3배)",
-  "updated_at": "2026-12-09 22:16:30",
-  "data_count": 2512,
+  "updated_at": "2026-12-10 22:16:31",
+  "data_count": 2513,
   "start_date": "2016-12-12",
-  "end_date": "2026-12-09",
+  "end_date": "2026-12-10",
   "candles": [
     {
       "date": "2016-12-12",
@@ -20097,10 +20097,18 @@
     {
       "date": "2026-12-09",
       "open": 118.85,
-      "high": 121.5058,
+      "high": 121.51,
       "low": 115.0,
       "close": 119.99,
-      "volume": 2779940
+      "volume": 2905100
+    },
+    {
+      "date": "2026-12-10",
+      "open": 116.68,
+      "high": 120.415,
+      "low": 109.095,
+      "close": 109.4,
+      "volume": 4561951
     }
   ]
 }
