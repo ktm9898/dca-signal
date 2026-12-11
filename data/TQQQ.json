@@ -1,10 +1,10 @@
 {
   "ticker": "TQQQ",
   "name": "ProShares UltraPro QQQ (나스닥 3배)",
-  "updated_at": "2026-12-10 22:16:28",
-  "data_count": 2513,
+  "updated_at": "2026-12-11 22:16:37",
+  "data_count": 2514,
   "start_date": "2016-12-12",
-  "end_date": "2026-12-10",
+  "end_date": "2026-12-11",
   "candles": [
     {
       "date": "2016-12-12",
@@ -20104,11 +20104,19 @@
     },
     {
       "date": "2026-12-10",
-      "open": 47.51,
+      "open": 47.5,
       "high": 49.91,
       "low": 44.13,
       "close": 44.38,
-      "volume": 152493759
+      "volume": 156840900
+    },
+    {
+      "date": "2026-12-11",
+      "open": 44.51,
+      "high": 46.93,
+      "low": 44.0801,
+      "close": 45.92,
+      "volume": 94674531
     }
   ]
 }
