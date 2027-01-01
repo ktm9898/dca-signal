@@ -1,7 +1,7 @@
 {
   "ticker": "QLD",
   "name": "ProShares Ultra QQQ (나스닥 2배)",
-  "updated_at": "2026-12-31 22:16:34",
+  "updated_at": "2027-01-01 22:16:32",
   "data_count": 2513,
   "start_date": "2017-01-03",
   "end_date": "2026-12-31",
@@ -20105,10 +20105,10 @@
     {
       "date": "2026-12-31",
       "open": 74.87,
-      "high": 75.1,
+      "high": 75.16,
       "low": 72.34,
       "close": 73.58,
-      "volume": 4826648
+      "volume": 4841600
     }
   ]
 }
